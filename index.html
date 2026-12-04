@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ride The Roam | Ποδηλατικές Διαδρομές, Bikepacking & Εξοπλισμός</title>
-  <meta name="description" content="Πραγματικές ποδηλατικές διαδρομές, αρχεία GPX, εμπειρίες bikepacking, δοκιμές εξοπλισμού και βίντεο από τον δρόμο." />
+  <meta name="description" content="Πραγματικές ποδηλατικές διαδρομές στον Μέλανα Δρυμό και την Ευρώπη, χάρτες Komoot, εμπειρίες bikepacking, δοκιμές εξοπλισμού και βίντεο 4K." />
   <style>
     :root {
       --primary: #1B4332;
@@ -119,6 +119,16 @@
       transform: translateY(-1px);
     }
 
+    .btn-secondary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
     .btn-outline {
       background-color: transparent;
       color: #FFFFFF;
@@ -130,8 +140,14 @@
     }
 
     .btn-sm {
-      padding: 8px 16px;
+      padding: 9px 16px;
       font-size: 0.88rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Hero Section */
@@ -199,7 +215,7 @@
     .section-header p {
       color: var(--text-muted);
       margin-top: 6px;
-      max-width: 600px;
+      max-width: 620px;
     }
 
     .section-link {
@@ -236,10 +252,11 @@
 
     .card-img {
       height: 200px;
-      background-color: #CBD5E1;
+      background-color: #1E293B;
       background-size: cover;
       background-position: center;
       position: relative;
+      display: block;
     }
 
     .tag {
@@ -262,28 +279,30 @@
     }
 
     .card-body h3 {
-      font-size: 1.2rem;
+      font-size: 1.16rem;
       margin-bottom: 10px;
       color: var(--text);
+      line-height: 1.35;
     }
 
     .card-body p {
       color: var(--text-muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       margin-bottom: 18px;
       flex: 1;
     }
 
     .route-stats {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       padding: 12px 0;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       margin-bottom: 18px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--primary);
+      flex-wrap: wrap;
     }
 
     /* Tool Banner */
@@ -435,10 +454,10 @@
     <div class="container">
       <span class="hero-badge">Ποδηλασία • Bikepacking • Εξερεύνηση</span>
       <h1>Πραγματικές ποδηλατικές διαδρομές και εξοπλισμός δοκιμασμένος στον δρόμο</h1>
-      <p>Ανακάλυψε επιλεγμένες διαδρομές με αρχεία GPX και χάρτες Komoot, δες τα βίντεο από κάθε εξόρμηση και οργάνωσε την επόμενη ποδηλατική σου περιπέτεια.</p>
+      <p>Ανακάλυψε επιλεγμένες διαδρομές στον Μέλανα Δρυμό και την Ευρώπη με χάρτες Komoot, δες τα 4K βίντεο από κάθε εξόρμηση και οργάνωσε την επόμενη περιπέτειά σου.</p>
       <div class="hero-actions">
         <a href="#routes" class="btn btn-primary">Εξερεύνησε Διαδρομές</a>
-        <a href="#videos" class="btn btn-outline">Δες τα Βίντεο</a>
+        <a href="https://www.youtube.com/@ridetheroam" target="_blank" rel="noopener" class="btn btn-outline">Κανάλι YouTube</a>
       </div>
     </div>
   </section>
@@ -449,60 +468,66 @@
       <div class="section-header">
         <div>
           <h2>Επιλεγμένες Διαδρομές</h2>
-          <p>Διαδρομές που έχω ποδηλατήσει προσωπικά, με αναλυτικά υψομετρικά, σημεία ενδιαφέροντος και έτοιμα αρχεία GPX.</p>
+          <p>Πραγματικές διαδρομές που έχω καταγράψει στον Μέλανα Δρυμό και την Αλσατία, με απευθείας πρόσβαση στον χάρτη Komoot και το αντίστοιχο βίντεο.</p>
         </div>
-        <a href="#routes" class="section-link">Όλες οι διαδρομές →</a>
+        <a href="https://www.youtube.com/@ridetheroam" target="_blank" rel="noopener" class="section-link">Όλες οι εξορμήσεις →</a>
       </div>
 
       <div class="grid-3">
         <!-- Route 1 -->
         <article class="card">
-          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80');">
-            <span class="tag">Gravel / Δασική</span>
+          <div class="card-img" style="background-image: url('https://i.ytimg.com/vi/BW-Ob7D6kNg/hqdefault.jpg');">
+            <span class="tag">Mέλανας Δρυμός • E-Bike</span>
           </div>
           <div class="card-body">
-            <h3>Διάσχιση Μέλανα Δρυμού – Βόρειο Τμήμα</h3>
-            <p>Ήσυχοι δασικοί δρόμοι ανάμεσα σε έλατα, μικρά χωριά και συνεχείς εναλλαγές υψομέτρου με ελάχιστη κίνηση αυτοκινήτων.</p>
+            <h3>Κυκλική Διαδρομή: Rötenbach – Bad Wildbad – Enzklösterle</h3>
+            <p>Πλήρης κυκλική διαδρομή στην καρδιά του βόρειου Μέλανα Δρυμού μέσα από πυκνά δάση, τρεχούμενα νερά και γραφικές λουτροπόλεις.</p>
             <div class="route-stats">
-              <span>📏 68 χλμ</span>
-              <span>⛰️ 1.150 μ.</span>
-              <span>⏱️ Μέτρια</span>
+              <span>📏 52,3 χλμ</span>
+              <span>🌲 Δασικά μονοπάτια</span>
             </div>
-            <a href="#" class="btn btn-primary btn-sm">Προβολή & Λήψη GPX</a>
+            <div class="btn-group">
+              <a href="https://www.komoot.com/tour/3047673820?share_token=ay4KbTIH2OiG3naDz7c67kG2MuHecY9zOM0VRj3g6QqxbbXohX" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Χάρτης Komoot</a>
+              <a href="https://youtu.be/BW-Ob7D6kNg" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Βίντεο</a>
+            </div>
           </div>
         </article>
 
         <!-- Route 2 -->
         <article class="card">
-          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=800&q=80');">
-            <span class="tag">Bikepacking</span>
+          <div class="card-img" style="background-image: url('https://i.ytimg.com/vi/c6z8NSQU7vk/hqdefault.jpg');">
+            <span class="tag">Mέλανας Δρυμός • Touring</span>
           </div>
           <div class="card-body">
-            <h3>Διήμερη Εξόρμηση σε Ποτάμιους Ποδηλατόδρομους</h3>
-            <p>Ιδανική διαδρομή για πολυήμερο ταξίδι με τσάντες, ομαλές κλίσεις και εύκολη πρόσβαση σε σταθμούς τρένων.</p>
+            <h3>Από το Simmersfeld στο Unterreichenbach (Eisenriß)</h3>
+            <p>Διάσχιση γραφικών χωριών, παλιάς πόλης του Calw και ποδηλατόδρομων δίπλα στον ποταμό Nagold μέσα στο απόλυτο πράσινο.</p>
             <div class="route-stats">
-              <span>📏 145 χλμ</span>
-              <span>⛰️ 820 μ.</span>
-              <span>⏱️ Εύκολη</span>
+              <span>📏 ~70 χλμ</span>
+              <span>⛰️ Βόρειος Μέλανας Δρυμός</span>
             </div>
-            <a href="#" class="btn btn-primary btn-sm">Προβολή & Λήψη GPX</a>
+            <div class="btn-group">
+              <a href="https://www.komoot.com/el-gr/tour/3071624601?share_token=aa2sK40JZt1DBM72l1CVoIIr0AzbojNM0oxtyoU7w1LSjsYcV6" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Χάρτης Komoot</a>
+              <a href="https://youtu.be/c6z8NSQU7vk" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Βίντεο</a>
+            </div>
           </div>
         </article>
 
         <!-- Route 3 -->
         <article class="card">
-          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1534787238916-9ba6764efd4f?auto=format&fit=crop&w=800&q=80');">
-            <span class="tag">Άσφαλτος / Touring</span>
+          <div class="card-img" style="background-image: url('https://i.ytimg.com/vi/XhAZG0yxqRc/hqdefault.jpg');">
+            <span class="tag">Bikepacking • 3 Χώρες</span>
           </div>
           <div class="card-body">
-            <h3>Κυκλική Διαδρομή Κοιλάδας & Λόφων</h3>
-            <p>Πανοραμικά σημεία θέας, καλοστρωμένη άσφαλτος και όμορφες στάσεις για καφέ και ανεφοδιασμό στη μέση της διαδρομής.</p>
+            <h3>Βασιλεία – Κολμάρ – Ράστατ (Ελβετία, Γαλλία, Γερμανία)</h3>
+            <p>Πολυήμερο ταξίδι δίπλα στα κανάλια της Αλσατίας, από το οχυρωμένο Neuf-Brisach και το Κολμάρ μέχρι τον ποταμό Ρήνο.</p>
             <div class="route-stats">
-              <span>📏 52 χλμ</span>
-              <span>⛰️ 690 μ.</span>
-              <span>⏱️ Εύκολη</span>
+              <span>📏 173 χλμ</span>
+              <span>🌍 Διασυνοριακή</span>
             </div>
-            <a href="#" class="btn btn-primary btn-sm">Προβολή & Λήψη GPX</a>
+            <div class="btn-group">
+              <a href="https://youtu.be/nXH9mIGW-54" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Μέρος 1</a>
+              <a href="https://youtu.be/XhAZG0yxqRc" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Μέρος 2</a>
+            </div>
           </div>
         </article>
       </div>
@@ -515,42 +540,45 @@
       <div class="section-header">
         <div>
           <h2>Πρόσφατα Βίντεο</h2>
-          <p>Ζήσε τη διαδρομή μέσα από τα επεισόδια του καναλιού μου στο YouTube.</p>
+          <p>Ζήσε τη διαδρομή σε 4K μέσα από τα επεισόδια του καναλιού <strong>@ridetheroam</strong> στο YouTube.</p>
         </div>
-        <a href="https://www.youtube.com" target="_blank" rel="noopener" class="section-link">Εγγραφή στο YouTube →</a>
+        <a href="https://www.youtube.com/@ridetheroam?sub_confirmation=1" target="_blank" rel="noopener" class="section-link">Εγγραφή στο YouTube →</a>
       </div>
 
       <div class="grid-3">
+        <!-- Video 1 -->
         <article class="card">
-          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=800&q=80');">
-            <span class="tag">YouTube • Επεισόδιο</span>
-          </div>
+          <a href="https://youtu.be/XhAZG0yxqRc" target="_blank" rel="noopener" class="card-img" style="background-image: url('https://i.ytimg.com/vi/XhAZG0yxqRc/hqdefault.jpg');">
+            <span class="tag">YouTube • 4K</span>
+          </a>
           <div class="card-body">
-            <h3>Πρωινή Βόλτα στο Δάσος – Καταγραφή Διαδρομής</h3>
-            <p>Αναλυτική παρουσίαση της διαδρομής, οι συνθήκες του εδάφους και πλάνα από τα πιο όμορφα περάσματα.</p>
-            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Παρακολούθηση</a>
+            <h3>Από το Κολμάρ στο Ράστατ με Ποδήλατο (Μέρος 2)</h3>
+            <p>Η 2η μέρα του ταξιδιού από το πανέμορφο Κολμάρ στην Αλσατία βόρεια προς τη Γερμανία, ακολουθώντας τις διαδρομές δίπλα στον Ρήνο.</p>
+            <a href="https://youtu.be/XhAZG0yxqRc" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Παρακολούθηση</a>
           </div>
         </article>
 
+        <!-- Video 2 -->
         <article class="card">
-          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=80');">
-            <span class="tag">YouTube • Εξοπλισμός</span>
-          </div>
+          <a href="https://youtu.be/nXH9mIGW-54" target="_blank" rel="noopener" class="card-img" style="background-image: url('https://i.ytimg.com/vi/nXH9mIGW-54/hqdefault.jpg');">
+            <span class="tag">YouTube • 4K</span>
+          </a>
           <div class="card-body">
-            <h3>Τι Παίρνω Μαζί μου σε Πολυήμερο Ταξίδι</h3>
-            <p>Οργάνωση τσαντών bikepacking, εργαλεία έκτακτης ανάγκης και ρουχισμός για αλλαγές καιρού.</p>
-            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Παρακολούθηση</a>
+            <h3>Ποδηλατώντας από τη Βασιλεία στο Κολμάρ (Μέρος 1)</h3>
+            <p>Κατά μήκος του καναλιού στην Αλσατία με διέλευση από τη μοναδική οχυρωμένη πόλη Neuf-Brisach, Μνημείο Παγκόσμιας Κληρονομιάς της UNESCO.</p>
+            <a href="https://youtu.be/nXH9mIGW-54" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Παρακολούθηση</a>
           </div>
         </article>
 
+        <!-- Video 3 -->
         <article class="card">
-          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=800&q=80');">
-            <span class="tag">YouTube • Συμβουλές</span>
-          </div>
+          <a href="https://youtu.be/Se46qLY8Dh4" target="_blank" rel="noopener" class="card-img" style="background-image: url('https://i.ytimg.com/vi/Se46qLY8Dh4/hqdefault.jpg');">
+            <span class="tag">YouTube • Μέλανας Δρυμός</span>
+          </a>
           <div class="card-body">
-            <h3>Πώς Σχεδιάζω τις Διαδρομές μου στο Komoot</h3>
-            <p>Βήμα-βήμα ο τρόπος που εντοπίζω ήσυχους δρόμους, ελέγχω τις κλίσεις και εξάγω τα αρχεία πλοήγησης.</p>
-            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Παρακολούθηση</a>
+            <h3>Μεγάλος Κύκλος στον Μέλανα Δρυμό: Από το Ρότενμπαχ στο Κάλβ</h3>
+            <p>Ολοκληρωμένη κυκλική διαδρομή 50 χιλιομέτρων μέσα από γραφικά χωριά και δασικά μονοπάτια, συνδέοντας Bad Liebenzell και Calw.</p>
+            <a href="https://youtu.be/Se46qLY8Dh4" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Παρακολούθηση</a>
           </div>
         </article>
       </div>
@@ -566,7 +594,7 @@
           <p>Υπολόγισε την αυτονομία της μπαταρίας σου, οργάνωσε τη λίστα εξοπλισμού για bikepacking και προετοίμασε την επόμενη διαδρομή σου χωρίς απρόοπτα.</p>
         </div>
         <div>
-          <a href="#" class="btn btn-primary">Άνοιγμα Εργαλείων</a>
+          <a href="#tools" class="btn btn-primary">Σύντομα Διαθέσιμο</a>
         </div>
       </div>
     </div>
@@ -577,29 +605,29 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <h2>Εξοπλισμός που Εμπιστεύομαι</h2>
-          <p>Πρακτικός εξοπλισμός που χρησιμοποιώ στις καθημερινές βόλτες και στις λήψεις των βίντεο.</p>
+          <h2>Εξοπλισμός που Χρησιμοποιώ</h2>
+          <p>Ο εξοπλισμός καταγραφής και πλοήγησης που με συνοδεύει στις διαδρομές του Ride The Roam.</p>
         </div>
-        <a href="#gear" class="section-link">Αναλυτική λίστα εξοπλισμού →</a>
+        <a href="https://www.youtube.com/@ridetheroam" target="_blank" rel="noopener" class="section-link">Δες τον εξοπλισμό σε δράση →</a>
       </div>
 
       <div class="grid-3">
         <div class="gear-item">
+          <span class="gear-category">Κάμερα & Βίντεο 4K</span>
+          <h3>Insta360 Ace Pro 2</h3>
+          <p>Καταγραφή σε 4K 60fps με σταθεροποίηση εικόνας και καθαρή απόδοση ακόμα και μέσα σε πυκνά δασικά μονοπάτια.</p>
+        </div>
+
+        <div class="gear-item">
           <span class="gear-category">Πλοήγηση & Σχεδιασμός</span>
-          <h3>Komoot & Υπολογιστής Ποδηλάτου</h3>
-          <p>Ακριβής πλοήγηση στροφή-στροφή, καταγραφή υψομετρικών και άμεσος συγχρονισμός αρχείων GPX.</p>
+          <h3>Komoot & GPS</h3>
+          <p>Σχεδιασμός ήσυχων ποδηλατόδρομων, έλεγχος υψομετρικών διαφορών και καταγραφή κάθε διαδρομής βήμα-βήμα.</p>
         </div>
 
         <div class="gear-item">
-          <span class="gear-category">Κάμερες & Λήψεις</span>
-          <h3>Action Camera & Στηρίγματα</h3>
-          <p>Σταθερές λήψεις στο τιμόνι και το σώμα με καθαρό ήχο χωρίς ενοχλητικούς κραδασμούς.</p>
-        </div>
-
-        <div class="gear-item">
-          <span class="gear-category">Bikepacking & Αποθήκευση</span>
-          <h3>Αδιάβροχες Τσάντες Πλαισίου</h3>
-          <p>Ανθεκτικές τσάντες για εργαλεία, εφεδρική σαμπρέλα, τροφή και ελαφρύ μπουφάν σε κάθε καιρό.</p>
+          <span class="gear-category">Bikepacking & Touring</span>
+          <h3>E-Bike & Τσάντες Ταξιδιού</h3>
+          <p>Αξιόπιστο στήσιμο για ημερήσιες βόλτες 50+ χλμ αλλά και πολυήμερες διασυνοριακές εξορμήσεις.</p>
         </div>
       </div>
     </div>
@@ -611,12 +639,12 @@
       <div class="footer-grid">
         <div>
           <a href="#" class="footer-brand">RideThe<span>Roam</span></a>
-          <p style="font-size: 0.92rem; color: #94A3B8;">Ποδηλατικές διαδρομές, εμπειρίες στον δρόμο, βίντεο και πρακτικοί οδηγοί για όσους αγαπούν την εξερεύνηση με δύο τροχούς.</p>
+          <p style="font-size: 0.92rem; color: #94A3B8;">Ποδηλατικές διαδρομές στον Μέλανα Δρυμό και την Ευρώπη, εμπειρίες bikepacking και 4K βίντεο από τον δρόμο.</p>
         </div>
         <div>
           <h4>Ενότητες</h4>
           <ul>
-            <li><a href="#routes">Διαδρομές & GPX</a></li>
+            <li><a href="#routes">Διαδρομές & Komoot</a></li>
             <li><a href="#videos">Βίντεο YouTube</a></li>
             <li><a href="#tools">Εργαλεία Ποδηλασίας</a></li>
             <li><a href="#gear">Εξοπλισμός</a></li>
@@ -625,8 +653,8 @@
         <div>
           <h4>Κοινότητα & Πληροφορίες</h4>
           <ul>
-            <li><a href="https://www.youtube.com" target="_blank" rel="noopener">Κανάλι YouTube</a></li>
-            <li><a href="https://www.komoot.com" target="_blank" rel="noopener">Προφίλ Komoot</a></li>
+            <li><a href="https://www.youtube.com/@ridetheroam" target="_blank" rel="noopener">YouTube (@ridetheroam)</a></li>
+            <li><a href="https://www.komoot.com/tour/3047673820?share_token=ay4KbTIH2OiG3naDz7c67kG2MuHecY9zOM0VRj3g6QqxbbXohX" target="_blank" rel="noopener">Διαδρομές στο Komoot</a></li>
             <li><a href="#">Πολιτική Απορρήτου</a></li>
             <li><a href="#">Νομικές Πληροφορίες (Impressum)</a></li>
           </ul>
