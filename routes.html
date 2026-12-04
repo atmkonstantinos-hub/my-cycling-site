@@ -423,6 +423,12 @@
       transform: translateY(-1px);
     }
 
+    .btn-map:disabled {
+      background-color: #94A3B8;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     /* Map Modal */
     .modal-backdrop {
       position: fixed;
@@ -607,96 +613,4 @@
           <li><a href="gear.html">Εξοπλισμός</a></li>
           <li><a href="routes.html" class="active">Διαδρομές</a></li>
           <li><a href="calculator.html">Υπολογιστής</a></li>
-          <li><a href="contact.html">Επικοινωνία</a></li>
-          <li>
-            <a href="https://www.youtube.com/@ridetheroam?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-yt">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
-              <span>YouTube</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-header">
-      <div class="container">
-        <h1>Διαδρομές Περιπέτειας</h1>
-        <p>Προσεκτικά σχεδιασμένα μονοπάτια σε ποικίλα εδάφη και υψόμετρα. Βρες το επόμενο επικό σου ταξίδι μέσα από τη συλλογή μας με επιλεγμένες διαδρομές Mountain &amp; E-Bike.</p>
-        <div class="hero-actions">
-          <a href="https://www.komoot.com/de-de/user/5694630676751" target="_blank" rel="noopener noreferrer" class="btn-komoot">
-            <span>Ακολούθησέ με στο Komoot</span>
-          </a>
-          <a href="https://www.youtube.com/@ridetheroam?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-yt-cta">
-            <span>Γίνε συνδρομητής στο κανάλι για να μη χάνεις καμία νέα περιπέτεια!</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="routes-section">
-      <div class="container">
-        <div class="routes-grid">
-
-          <!-- Διαδρομή 1 -->
-          <article class="route-card">
-            <div>
-              <h2 class="route-title"><span class="route-region">Schwarzwald:</span> Ποδηλατώντας στα Βάθη του Μέλανα Δρυμού: 52,3km Κυκλική Διαδρομή με E-Bike</h2>
-              <p class="route-desc" data-short="Καλώς ήρθατε σε μια επική, κυκλική διαδρομή στην καρδιά του βόρειου Μέλανα Δρυμού (Schwarzwald)! Σε αυτό το βίντεο, ολοκληρώνουμε τη διαδρομή..." data-full="Καλώς ήρθατε σε μια επική, κυκλική διαδρομή στην καρδιά του βόρειου Μέλανα Δρυμού (Schwarzwald)! Σε αυτό το βίντεο, ολοκληρώνουμε τη διαδρομή 52,3 km μέσα από πυκνά δάση ελάτων, δασικούς δρόμους και ανηφορικά περάσματα με υποβοήθηση E-bike.">Καλώς ήρθατε σε μια επική, κυκλική διαδρομή στην καρδιά του βόρειου Μέλανα Δρυμού (Schwarzwald)! Σε αυτό το βίντεο, ολοκληρώνουμε τη διαδρομή...</p>
-              <button type="button" class="btn-more" onclick="toggleDesc(this)">Διάβασε περισσότερα...</button>
-
-              <div class="route-meta">
-                <span class="meta-badge">📍 52,3 km</span>
-                <span class="meta-badge">⛰️ ~1.200 m</span>
-                <span class="meta-diff">⚡ Μεσαία</span>
-              </div>
-            </div>
-
-            <div class="route-footer">
-              <div class="route-links">
-                <a href="https://www.komoot.com/tour/3047673820" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
-                <a href="https://www.youtube.com/watch?v=BW-Ob7D6kNg" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
-              </div>
-              <button type="button" class="btn-map" onclick="openMapModal('Schwarzwald: 52,3km Κυκλική Διαδρομή με E-Bike', 'https://www.komoot.com/tour/3047673820', 'https://www.komoot.com/tour/3047673820/embed?share_token=ay4KbTIH2OiG3naDz7c67kG2MuHecY9zOM0VRj3g6QqxbbXohX&hl=de&layout=map&line=4f6814')">🗺️ Προβολή Χάρτη</button>
-            </div>
-          </article>
-
-          <!-- Διαδρομή 2 -->
-          <article class="route-card">
-            <div>
-              <h2 class="route-title"><span class="route-region">Schwarzwald:</span> Με το E-bike στον Μέλανα Δρυμό: Από το Simmersfeld στο Unterreichenbach</h2>
-              <p class="route-desc" data-short="Εξερευνήστε μαζί μου τη διαδρομή από το Simmersfeld προς το Unterreichenbach (Eisenriß) στον Μέλανα Δρυμό. Μια πανέμορφη διαδρομή γεμάτη φύση και..." data-full="Εξερευνήστε μαζί μου τη διαδρομή από το Simmersfeld προς το Unterreichenbach (Eisenriß) στον Μέλανα Δρυμό. Μια πανέμορφη διαδρομή γεμάτη φύση και εναλλαγές υψομέτρου ιδανική για E-bike.">Εξερευνήστε μαζί μου τη διαδρομή από το Simmersfeld προς το Unterreichenbach (Eisenriß) στον Μέλανα Δρυμό. Μια πανέμορφη διαδρομή γεμάτη φύση και...</p>
-              <button type="button" class="btn-more" onclick="toggleDesc(this)">Διάβασε περισσότερα...</button>
-
-              <div class="route-meta">
-                <span class="meta-badge">📍 68 km</span>
-                <span class="meta-badge">⛰️ ~210 m</span>
-                <span class="meta-diff">⚡ Μεσαία</span>
-              </div>
-            </div>
-
-            <div class="route-footer">
-              <div class="route-links">
-                <a href="https://www.komoot.com/de-de/tour/3071624601" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
-                <a href="https://www.youtube.com/watch?v=c6z8NSQU7vk&amp;t=382s" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
-              </div>
-              <button type="button" class="btn-map" onclick="openMapModal('Από το Simmersfeld στο Unterreichenbach', 'https://www.komoot.com/de-de/tour/3071624601', 'https://www.komoot.com/tour/3071624601/embed?hl=de&layout=map&line=4f6814')">🗺️ Προβολή Χάρτη</button>
-            </div>
-          </article>
-
-          <!-- Διαδρομή 3 -->
-          <article class="route-card">
-            <div>
-              <h2 class="route-title"><span class="route-region">Schwarzwald:</span> Μεγάλος Κύκλος στον Μέλανα Δρυμό: Από το Rötenbach στο Calw</h2>
-              <p class="route-desc" data-short="Μια πλήρης κυκλική διαδρομή 50 χιλιομέτρων στην καρδιά του Βόρειου Μέλανα Δρυμού, περνώντας από το Oberreichenbach, το Schömberg, το Bad Liebenzell..." data-full="Μια πλήρης κυκλική διαδρομή 50 χιλιομέτρων στην καρδιά του Βόρειου Μέλανα Δρυμού, περνώντας από το Oberreichenbach, το Schömberg, το Bad Liebenzell και το Calw.">Μια πλήρης κυκλική διαδρομή 50 χιλιομέτρων στην καρδιά του Βόρειου Μέλανα Δρυμού, περνώντας από το Oberreichenbach, το Schömberg, το Bad Liebenzell...</p>
-              <button type="button" class="btn-more" onclick="toggleDesc(this)">Διάβασε περισσότερα...</button>
-
-              <div class="route-meta">
-                <span class="meta-badge">📍 50.0 km</span>
-                <span class="meta-badge">⛰️ 850 m</span>
-                <span class="meta-diff">⚡ Μέτρια</span>
-              </div>
-            </div>
-
-            <div class="route-footer
+          <li><a href
