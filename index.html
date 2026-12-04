@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="el" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride the Roam | E-Bike & Bikepacking Περιπέτειες</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-950 text-stone-100 font-sans antialiased">
+
+    <!-- Μενού Πλοήγησης -->
+    <nav class="sticky top-0 z-50 bg-stone-950/90 backdrop-blur border-b border-stone-800">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-wider text-emerald-400">RIDE THE ROAM</a>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-stone-300">
+                <a href="#routes" class="hover:text-emerald-400 transition">Διαδρομές</a>
+                <a href="#gear" class="hover:text-emerald-400 transition">Εξοπλισμός</a>
+                <a href="#calculator" class="hover:text-emerald-400 transition">Υπολογιστής E-Bike</a>
+                <a href="#youtube" class="hover:text-emerald-400 transition">YouTube</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Κεντρική Ενότητα (Hero) -->
+    <header class="relative py-24 px-4 text-center bg-gradient-to-b from-stone-900 to-stone-950 border-b border-stone-800">
+        <div class="max-w-3xl mx-auto">
+            <span class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">4K POV • E-Bike Touring • Bikepacking</span>
+            <h1 class="mt-4 text-4xl md:text-6xl font-extrabold tracking-tight text-white">
+                Ξέφυγε από τα Συνηθισμένα.
+            </h1>
+            <p class="mt-6 text-lg text-stone-400 leading-relaxed">
+                Επικές bikepacking διαδρομές, ταξίδια μεγάλων αποστάσεων με E-bike στον Μέλανα Δρυμό και την Ευρώπη, και αυθεντικά τεστ εξοπλισμού στη φύση.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="#routes" class="px-6 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-stone-950 font-bold transition">
+                    Εξερεύνησε Διαδρομές
+                </a>
+                <a href="#calculator" class="px-6 py-3 rounded-lg bg-stone-800 hover:bg-stone-700 text-white font-semibold transition">
+                    Υπολογιστής Αυτονομίας
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Διαδρομές -->
+    <section id="routes" class="max-w-6xl mx-auto px-4 py-20">
+        <h2 class="text-3xl font-bold text-white mb-2">Επιλεγμένες Διαδρομές</h2>
+        <p class="text-stone-400 mb-10">Πραγματικά δεδομένα GPS, υψομετρικά και βίντεο από τα μονοπάτια.</p>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-stone-900 border border-stone-800 rounded-xl p-6">
+                <span class="text-xs text-emerald-400 font-semibold">ΜΕΛΑΝΑΣ ΔΡΥΜΟΣ</span>
+                <h3 class="text-xl font-bold mt-2">Διάσχιση Δασικών Μονοπατιών</h3>
+                <p class="text-stone-400 text-sm mt-3">68 χλμ • +1.450 μ. υψομετρική • Μικτό τερέν & δασικοί δρόμοι.</p>
+            </div>
+            <div class="bg-stone-900 border border-stone-800 rounded-xl p-6">
+                <span class="text-xs text-emerald-400 font-semibold">TOURING</span>
+                <h3 class="text-xl font-bold mt-2">Οροπέδια & Κοιλάδες</h3>
+                <p class="text-stone-400 text-sm mt-3">95 χλμ • +1.100 μ. υψομετρική • Ιδανική για δοκιμή αυτονομίας.</p>
+            </div>
+            <div class="bg-stone-900 border border-stone-800 rounded-xl p-6">
+                <span class="text-xs text-emerald-400 font-semibold">BIKEPACKING</span>
+                <h3 class="text-xl font-bold mt-2">Διήμερη Εξόρμηση στη Φύση</h3>
+                <p class="text-stone-400 text-sm mt-3">130 χλμ • +2.200 μ. υψομετρική • Πλήρης εξοπλισμός διανυκτέρευσης.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Υπολογιστής Αυτονομίας E-Bike -->
+    <section id="calculator" class="bg-stone-900/60 border-y border-stone-800 py-20 px-4">
+        <div class="max-w-2xl mx-auto bg-stone-900 border border-stone-800 rounded-2xl p-8">
+            <h2 class="text-2xl font-bold text-white mb-2">Υπολογιστής Αυτονομίας E-Bike</h2>
+            <p class="text-stone-400 text-sm mb-6">Υπολόγισε πόσα χιλιόμετρα μπορείς να καλύψεις ανάλογα με την μπαταρία και το τερέν.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-stone-300 mb-1">Χωρητικότητα Μπαταρίας (Wh)</label>
+                    <input type="number" id="battery" value="750" class="w-full bg-stone-950 border border-stone-700 rounded-lg px-4 py-2 text-white">
+                </div>
+                <div>
+                    <label class="block text-sm text-stone-300 mb-1">Επίπεδο Υποβοήθησης</label>
+                    <select id="assist" class="w-full bg-stone-950 border border-stone-700 rounded-lg px-4 py-2 text-white">
+                        <option value="8">Eco (Χαμηλή υποβοήθηση ~8 Wh/χλμ)</option>
+                        <option value="12" selected>Tour / Auto (Μεσαία ~12 Wh/χλμ)</option>
+                        <option value="18">eMTB / Trail (Υψηλή ~18 Wh/χλμ)</option>
+                        <option value="24">Turbo (Μέγιστη ~24 Wh/χλμ)</option>
+                    </select>
+                </div>
+                <button onclick="calcRange()" class="w-full py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-stone-950 font-bold transition">
+                    Υπολογισμός Χιλιομέτρων
+                </button>
+            </div>
+
+            <div id="result" class="mt-6 p-4 rounded-lg bg-stone-950 border border-stone-800 text-center">
+                <span class="text-stone-400 text-sm">Εκτιμώμενη Αυτονομία:</span>
+                <div class="text-3xl font-extrabold text-emerald-400 mt-1" id="kmOutput">~ 62 χλμ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Εξοπλισμός & YouTube -->
+    <section id="gear" class="max-w-6xl mx-auto px-4 py-20">
+        <div class="grid md:grid-cols-2 gap-10">
+            <div class="bg-stone-900 border border-stone-800 rounded-2xl p-8">
+                <h2 class="text-2xl font-bold text-white mb-3">Ο Εξοπλισμός μου</h2>
+                <p class="text-stone-400 text-sm leading-relaxed mb-4">
+                    Αναλυτική λίστα με το E-Bike, τις τσάντες bikepacking, τις κάμερες δράσης 4K και τα αξεσουάρ που δοκιμάζω σε πραγματικές συνθήκες.
+                </p>
+                <span class="inline-block text-xs text-emerald-400 font-semibold">• E-MTB / Touring Setup • 4K Action Cam • Komoot Navigation</span>
+            </div>
+            <div id="youtube" class="bg-stone-900 border border-stone-800 rounded-2xl p-8">
+                <h2 class="text-2xl font-bold text-white mb-3">Κανάλι YouTube</h2>
+                <p class="text-stone-400 text-sm leading-relaxed mb-6">
+                    Δες τα τελευταία 4K POV βίντεο από τις διαδρομές, ρυθμίσεις μπαταρίας και συμβουλές ταξιδιού.
+                </p>
+                <a href="https://www.youtube.com" target="_blank" class="inline-block px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition">
+                    Μετάβαση στο YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-stone-800 py-8 text-center text-stone-500 text-sm">
+        <p>© 2026 Ride the Roam • Όλα τα δικαιώματα διατηρούνται.</p>
+    </footer>
+
+    <script>
+        function calcRange() {
+            const wh = parseFloat(document.getElementById('battery').value) || 0;
+            const consumption = parseFloat(document.getElementById('assist').value) || 12;
+            const km = Math.round(wh / consumption);
+            document.getElementById('kmOutput').innerText = `~ ${km} χλμ`;
+        }
+    </script>
+</body>
+</html>
