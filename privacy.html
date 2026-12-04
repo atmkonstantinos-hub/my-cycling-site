@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Πολιτική Απορρήτου - Ride the Roam</title>
+  <meta name="description" content="Πολιτική Απορρήτου (Datenschutzerklärung) για το Ride the Roam - Αναλυτικές πληροφορίες για προστασία δεδομένων, cookies και τα δικαιώματά σας κατά τον ΓΚΠΔ (GDPR)." />
+  <style>
+    :root {
+      --primary: #1B4332;
+      --primary-light: #2D6A4F;
+      --accent: #E05A2B;
+      --accent-hover: #C4491E;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .badge-blog {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: #E6F4EA;
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+    }
+
+    .btn-yt {
+      background-color: #FEE2E2;
+      color: #DC2626;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .btn-yt:hover {
+      background-color: #DC2626;
+      color: #FFFFFF;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 44px 0 76px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .legal-card {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .legal-card {
+        padding: 48px 56px;
+      }
+    }
+
+    .legal-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    .legal-header h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .legal-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .legal-body section {
+      margin-bottom: 32px;
+    }
+
+    .legal-body section:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-body h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .legal-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .legal-body p {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .controller-box {
+      background-color: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+
+    .controller-box a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .controller-box a:hover {
+      text-decoration: underline;
+    }
+
+    .rights-list {
+      padding-left: 20px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .rights-list strong {
+      color: var(--text);
+    }
+
+    .note-muted {
+      font-size: 0.88rem !important;
+      color: var(--text-muted) !important;
+    }
+
+    .inline-link {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .source-footer {
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: #E2E8F0;
+      padding: 48px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    footer h4 {
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: #D8F3DC;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 20px;
+      font-size: 0.85rem;
+      color: #B7E4C7;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom a:hover {
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">
+        <span>RideThe<span>Roam</span></span>
+        <span class="badge-blog">E-Bike Blog</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Αρχική</a></li>
+          <li><a href="gear.html">Εξοπλισμός</a></li>
+          <li><a href="index.html#routes">Διαδρομές</a></li>
+          <li><a href="calculator.html">Υπολογιστής</a></li>
+          <li><a href="contact.html">Επικοινωνία</a></li>
+          <li><a href="https://www.youtube.com/@ridetheroam?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-yt">YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <a href="index.html" class="back-link">← Επιστροφή στην Αρχική</a>
+
+      <article class="legal-card">
+        <div class="legal-header">
+          <h1>Πολιτική Απορρήτου</h1>
+          <p>Ενημέρωση σχετικά με την επεξεργασία των προσωπικών σας δεδομένων (Datenschutzerklärung)</p>
+        </div>
+
+        <div class="legal-body">
+          <section>
+            <h2>1. Υπεύθυνος Επεξεργασίας Δεδομένων</h2>
+            <p>Ο υπεύθυνος για την επεξεργασία των δεδομένων σε αυτή την ιστοσελίδα κατά τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR/DSGVO) είναι:</p>
+            <div class="controller-box">
+              <strong>Konstantinos Atmatzidis</strong><br />
+              Wildbader Strasse 14<br />
+              75385 Bad Teinach - Zavelstein, Γερμανία<br /><br />
+              <strong>Τηλέφωνο:</strong> <a href="tel:+4915254736680">+4915254736680</a><br />
+              <strong>E-Mail:</strong> <a href="mailto:konstantinos.atmatzidis81@gmail.com">konstantinos.atmatzidis81@gmail.com</a><br />
+              <strong>Ιστοσελίδα:</strong> <a href="https://www.ridetheroam.com/" target="_blank" rel="noopener noreferrer">www.ridetheroam.com</a>
+            </div>
+          </section>
+
+          <section>
+            <h2>2. Φιλοξενία Ιστοσελίδας (Webhosting)</h2>
+            <h3>Vercel</h3>
+            <p>Η ιστοσελίδα μας φιλοξενείται στους διακομιστές της Vercel. Πάροχος είναι η Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA.</p>
+            <p class="note-muted">Η χρήση της Vercel πραγματοποιείται βάσει του Άρθρου 6 Παρ. 1 στοιχ. στ' ΓΚΠΔ (έννομο συμφέρον για αξιόπιστη, ασφαλή και γρήγορη παροχή της ιστοσελίδας). Εφόσον έχει ζητηθεί συγκατάθεση, η επεξεργασία βασίζεται αποκλειστικά στο Άρθρο 6 Παρ. 1 στοιχ. α' ΓΚΠΔ.</p>
+          </section>
+
+          <section>
+            <h2>3. Δικαιώματα των Χρηστών</h2>
+            <p>Έχετε ανά πάσα στιγμή το δικαίωμα δωρεάν ενημέρωσης σχετικά με τα αποθηκευμένα προσωπικά σας δεδομένα, την προέλευση και τους αποδέκτες τους, καθώς και τον σκοπό της επεξεργασίας. Επίσης έχετε δικαίωμα διόρθωσης, δέσμευσης ή διαγραφής των δεδομένων αυτών.</p>
+            <ul class="rights-list">
+              <li><strong>Δικαίωμα πρόσβασης (Άρθρο 15 ΓΚΠΔ)</strong></li>
+              <li><strong>Δικαίωμα διόρθωσης (Άρθρο 16 ΓΚΠΔ)</strong></li>
+              <li><strong>Δικαίωμα διαγραφής (Άρθρο 17 ΓΚΠΔ)</strong></li>
+              <li><strong>Δικαίωμα ανάκλησης συγκατάθεσης (Άρθρο 7 Παρ. 3 ΓΚΠΔ)</strong></li>
+              <li><strong>Δικαίωμα υποβολής καταγγελίας σε εποπτική αρχή (Άρθρο 77 ΓΚΠΔ)</strong></li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>4. Cookies &amp; Ιχνηλάτηση (Tracking)</h2>
+            <p>Η ιστοσελίδα χρησιμοποιεί cookies. Εφόσον ζητείται η συγκατάθεσή σας για την αποθήκευση cookies, η αποθήκευση πραγματοποιείται αποκλειστικά βάσει αυτής της συγκατάθεσης (Άρθρο 6 Παρ. 1 lit. a ΓΚΠΔ); η συγκατάθεση μπορεί να ανακληθεί ανά πάσα στιγμή μέσω των ρυθμίσεων cookies της σελίδας.</p>
+          </section>
+
+          <section>
+            <h2>5. Google Analytics &amp; Google Ads</h2>
+            <p>Η αξιοποίηση των εργαλείων στατιστικής ανάλυσης της Google Analytics και διαφήμισης Google Conversion-Tracking λαμβάνει χώρα αυστηρά και μόνο κατόπιν ρητής συγκατάθεσής σας σύμφωνα με το Άρθρο 6 Παρ. 1 lit. a ΓΚΠΔ.</p>
+          </section>
+
+          <section>
+            <h2>6. YouTube Ενσωματώσεις</h2>
+            <p>Για την προβολή βίντεο χρησιμοποιούμε ενσωματώσεις του YouTube. Η προβολή βίντεο πραγματοποιείται με τη λειτουργία ενισχυμένης προστασίας απορρήτου, κατόπιν δικής σας επιβεβαίωσης ή συγκατάθεσης.</p>
+          </section>
+
+          <section>
+            <h2>7. Γραμματοσειρές Google Fonts (Τοπική Φιλοξενία)</h2>
+            <p>Οι γραμματοσειρές Google Fonts που χρησιμοποιούμε είναι εγκατεστημένες τοπικά στον διακομιστή μας. Δεν πραγματοποιείται καμία απευθείας σύνδεση ή αποστολή της IP σας στους διακομιστές της Google.</p>
+          </section>
+
+          <section>
+            <h2>8. Πρόγραμμα Συνεργατών Amazon</h2>
+            <p>Συμμετέχουμε στο πρόγραμμα συνεργατών της Amazon (Amazon Partnerprogramm). Ως συνεργάτης της Amazon κερδίζω από ειδικές αγορές. Η Amazon χρησιμοποιεί cookies ώστε να αναγνωρίζει την προέλευση των παραγγελιών όταν κάνετε κλικ σε έναν σύνδεσμο αγοράς στη σελίδα μας. Περισσότερες πληροφορίες στη δήλωση απορρήτου της Amazon: <a href="https://www.amazon.de/gp/help/customer/display.html?nodeId=3312401" target="_blank" rel="noopener noreferrer" class="inline-link">amazon.de Datenschutz</a>.</p>
+          </section>
+
+          <div class="source-footer">
+            Πηγή νομικού προτύπου: <a href="https://www.e-recht24.de/" target="_blank" rel="noopener noreferrer" class="inline-link">https://www.e-recht24.de</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>🚴 Ride the Roam</h4>
+          <p>Επικές bikepacking περιπέτειες και ταξίδια μεγάλων αποστάσεων με E-bike μέσα στα πιο άγρια τοπία της Ευρώπης. Δοκιμάζω εξοπλισμό σε πραγματικές καιρικές συνθήκες και μοιράζομαι αυθεντική εμπειρία POV από τη φύση.</p>
+        </div>
+        <div>
+          <h4>Ακολούθησε την Περιπέτεια</h4>
+          <p>Γίνε μέρος της κοινότητας στο YouTube (<strong>@ridetheroam</strong>) και στο Instagram (<strong>@konstantinos.atmatzidis</strong>).</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ride the Roam. Φτιαγμένο για τους λάτρεις του ποδηλάτου.</span>
+        <div>
+          <a href="index.html">Αρχική</a> · <a href="gear.html">Εξοπλισμός</a> · <a href="calculator.html">Υπολογιστής</a> · <a href="contact.html">Επικοινωνία</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
