@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ο Εξοπλισμός | Ride The Roam</title>
+  <meta name="description" content="Ο εξοπλισμός E-Bike, κάμερας 4K και bikepacking/κάμπινγκ που χρησιμοποιώ στις διαδρομές του Ride The Roam." />
+  <style>
+    :root {
+      --primary: #1B4332;
+      --primary-light: #2D6A4F;
+      --accent: #E05A2B;
+      --accent-hover: #C4491E;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+    }
+
+    /* Page Intro */
+    .page-header {
+      text-align: center;
+      padding: 56px 0 32px;
+    }
+
+    .pill {
+      display: inline-block;
+      background-color: #E6F4EA;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+    }
+
+    .disclosure-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: #EDF7F2;
+      border: 1px solid #C6E6D6;
+      color: var(--primary);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    /* 3-Column Gear Layout */
+    .gear-section {
+      padding: 28px 0 72px;
+    }
+
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .column-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .column-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .gear-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background-color: #FFFFFF;
+    }
+
+    .gear-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .gear-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .gear-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .btn-gear {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 7px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-gear:hover {
+      background-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: #E2E8F0;
+      padding: 44px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    footer h4 {
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    footer p {
+      font-size: 0.88rem;
+      color: #D8F3DC;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 18px;
+      font-size: 0.82rem;
+      color: #B7E4C7;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">RideThe<span>Roam</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Αρχική</a></li>
+          <li><a href="gear.html" class="active">Εξοπλισμός</a></li>
+          <li><a href="index.html#routes">Διαδρομές</a></li>
+          <li><a href="index.html#videos">Βίντεο</a></li>
+          <li><a href="index.html#tools">Εργαλεία</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <span class="pill">ΔΟΚΙΜΑΣΜΕΝΟ ΣΤΟΝ ΔΡΟΜΟ</span>
+      <h1>Ο Εξοπλισμός</h1>
+      <p>Αξιόπιστος εξοπλισμός για απαιτητικές αναβάσεις. Κάθε κομμάτι που βλέπεις έχει πιεστεί στα όριά του πάνω στα μονοπάτια.</p>
+      <div class="disclosure-box">
+        <strong>Σημείωση Συνεργάτη:</strong> Ορισμένοι σύνδεσμοι στη σελίδα ενδέχεται να είναι affiliate links χωρίς επιπλέον κόστος για εσένα. Όλα τα προϊόντα αφορούν εξοπλισμό που χρησιμοποιώ ή αξιολογώ.
+      </div>
+    </div>
+  </section>
+
+  <section class="gear-section">
+    <div class="container">
+      <div class="columns-3">
+
+        <!-- Στήλη 1: Ποδήλατο & E-Bike setup -->
+        <div class="column-box">
+          <div class="column-header">🚴 Ποδήλατο &amp; E-Bike setup</div>
+
+          <div class="gear-card">
+            <h3>BULLS Lacuba EVO 11 (E-Bike)</h3>
+            <p>Premium trekking e-bike με ιδανική γεωμετρία για ταξίδια πολλών χιλιομέτρων.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Brose S-Mag Plus FIT (90Nm)</h3>
+            <p>Αθόρυβος και εξαιρετικά ισχυρός κινητήρας για τις πιο απαιτητικές ανηφόρες.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Schwalbe Marathon Almotion</h3>
+            <p>Τουριστικά ελαστικά με κορυφαία προστασία από τρυπήματα και χαμηλή αντίσταση κύλισης.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Shimano XT 11-Gang (11-50 LinkGlide)</h3>
+            <p>Εξαιρετικά ανθεκτική κασέτα σχεδιασμένη να αντέχει τη ροπή των e-bikes.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Valkental Αδιάβροχη Τσάντα Σχάρας</h3>
+            <p>Ευρύχωρη, 100% στεγανή τσάντα bikepacking με μεγάλους ανακλαστήρες.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>ABUS Rahmenschloss 6950M XPlus GRANIT</h3>
+            <p>Αξιόπιστη κλειδαριά πλαισίου με κύλινδρο XPlus για υψηλή προστασία από κλοπές.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>HOVVIDA Ηλεκτρική Τρόμπα Μπαταρίας</h3>
+            <p>Έξυπνη ηλεκτρική τρόμπα με ψηφιακή ένδειξη πίεσης και αυτόματη απενεργοποίηση.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>ROCKBROS 16-in-1 Πολυεργαλείο</h3>
+            <p>Στιβαρό, συμπαγές και πτυσσόμενο πολυεργαλείο για μικροδιορθώσεις στη διαδρομή.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>RBRL Καθρέφτες Ποδηλάτου (Set)</h3>
+            <p>Ανθεκτικοί, ρυθμιζόμενοι 360° καθρέφτες με μεγάλο οπτικό πεδίο για ασφάλεια.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>LUMDEER Κράνος με Φλας &amp; Φρένο</h3>
+            <p>Κράνος προδιαγραφών NTA 8776 (έως 45 km/h) με φως φλας και αυτόματο φως φρένου.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+        </div>
+
+        <!-- Στήλη 2: Εξοπλισμός Κάμερας -->
+        <div class="column-box">
+          <div class="column-header">📷 Εξοπλισμός Κάμερας</div>
+
+          <div class="gear-card">
+            <h3>Insta360 Ace Pro 2</h3>
+            <p>Η κύρια κάμερα για καταγραφές 4K POV πλάνων με κορυφαία σταθεροποίηση.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Forevercam Βάση Τιμονιού 360°</h3>
+            <p>Σταθερή αλουμινένια βάση στήριξης για action camera με περιστροφή ενός μοχλού.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Insta360 Brustgurt (Ζώνη Θώρακα)</h3>
+            <p>Επίσημη ζώνη στήριξης στήθους για σταθερές λήψεις POV από το ύψος του αναβάτη.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Insta360 Αόρατο Selfie Stick (85cm)</h3>
+            <p>Υπερελαφρύ πτυσσόμενος βραχίονας αλουμινίου που εξαφανίζεται αυτόματα από τα πλάνα.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>JUOVI Power Bank 65W (20000mAh)</h3>
+            <p>Ταχύτατη φορητή μπαταρία με θύρες USB-C για φόρτιση καμερών και μπαταριών στην ύπαιθρο.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>SanDisk Extreme PRO microSDXC 512GB</h3>
+            <p>Κάρτα μνήμης υψηλής ταχύτητας (V30, U3) ιδανική για αδιάλειπτη εγγραφή 4K βίντεο.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>LEKUFEE Αδιάβροχη Θήκη Μεταφοράς</h3>
+            <p>Σκληρή, αδιάβροχη θήκη προστασίας για την Insta360 Ace Pro 2 και τα αξεσουάρ της.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>ULBTER Προστατευτικά Τζαμάκια Tempered Glass</h3>
+            <p>Σετ προστασίας για την οθόνη LCD και τον φακό της Insta360 Ace Pro 2.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>REYGEAK Φορτιστής &amp; 2x Μπαταρίες 1900mAh</h3>
+            <p>Τριπλός φορτιστής και 2 εφεδρικές μπαταρίες για επιπλέον ώρες λήψης.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+        </div>
+
+        <!-- Στήλη 3: Εξοπλισμός Κάμπινγκ -->
+        <div class="column-box">
+          <div class="column-header">🏕️ Εξοπλισμός Κάμπινγκ</div>
+
+          <div class="gear-card">
+            <h3>Naturehike Bik Ultralight Σκηνή</h3>
+            <p>Υπερελαφριά και 100% αδιάβροχη (3000 mm) σκηνή ιδανική για bikepacking και trekking.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>SchlafPlatz Σπαστό Υπόστρωμα IXPE</h3>
+            <p>Υπερελαφρύ σπαστό υπόστρωμα από αφρό IXPE με θερμομονωτική επίστρωση.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>HAUSPROFI Αυτοφουσκωμένο Υπόστρωμα</h3>
+            <p>Ελαφρύ στρώμα κάμπινγκ με ενσωματωμένο μαξιλάρι και αντλία ποδιού.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Φίλτρο Νερού Membrane Solutions (5000L)</h3>
+            <p>Φορητό φίλτρο επιβίωσης ακριβείας 0.1 micron για καθαρό νερό στη φύση.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Πτυσσόμενο Καμινέτο Υγραερίου 3000W</h3>
+            <p>Υπερελαφρύ, αντιανεμικό καμινέτο κάμπινγκ με πιεζοηλεκτρική ανάφλεξη.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Φιάλη Υγραερίου Primus Power Gas (EN 417)</h3>
+            <p>Φιάλη με βιδωτή βαλβίδα ασφαλείας κατάλληλη για όλες τις εποχές.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>Stainless Steel Camping Cookware Set</h3>
+            <p>Ανοξείδωτο σετ μαγειρικών σκευών με κατσαρόλα, κούπα μέτρησης και πτυσσόμενα μαχαιροπίρουνα.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+
+          <div class="gear-card">
+            <h3>LE Επαναφορτιζόμενος Φακός Κεφαλής</h3>
+            <p>Αδιάβροχος (IPX4), ελαφρύς φακός LED με λειτουργίες φωτισμού και κόκκινου φωτός.</p>
+            <a href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn-gear">Δες τον σύνδεσμο ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>🚴 Ride the Roam</h4>
+          <p>Επικές bikepacking περιπέτειες και ταξίδια μεγάλων αποστάσεων με E-bike, δοκιμάζοντας εξοπλισμό σε πραγματικές συνθήκες.</p>
+        </div>
+        <div>
+          <h4>Ακολούθησε την Περιπέτεια</h4>
+          <p>Γίνε μέρος της κοινότητας στο YouTube (<strong>@ridetheroam</strong>) και ανακάλυψε διαδρομές στο Komoot.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RideTheRoam.com — Με επιφύλαξη παντός δικαιώματος.</span>
+        <span><a href="index.html">← Επιστροφή στην Αρχική</a></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
