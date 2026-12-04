@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Διαδρομές Περιπέτειας - Ride the Roam</title>
+  <meta name="description" content="Ανακάλυψε προσεκτικά σχεδιασμένες bikepacking και E-bike διαδρομές, χάρτες GPX και αναλυτικές πληροφορίες για το επόμενο ταξίδι σου στη φύση." />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --primary: #1B4332;
+      --primary-light: #2D6A4F;
+      --accent: #E05A2B;
+      --accent-hover: #C4491E;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Responsive Navigation */
+    header {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 68px;
+      padding: 8px 20px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      transition: color 0.2s;
+    }
+
+    .logo:hover {
+      color: var(--primary-light);
+    }
+
+    .badge-blog {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: #E6F4EA;
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 0;
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+
+    .menu-toggle:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background-color: var(--bg);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      position: relative;
+      font-weight: 500;
+      font-size: 0.96rem;
+      color: rgba(30, 41, 59, 0.78);
+      padding: 4px 0;
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -17px;
+      height: 2px;
+      background-color: var(--primary);
+    }
+
+    .btn-yt {
+      background-color: rgba(220, 38, 38, 0.1);
+      color: #DC2626 !important;
+      padding: 6px 12px !important;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      font-size: 0.88rem !important;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-yt:hover {
+      background-color: #DC2626 !important;
+      color: #FFFFFF !important;
+    }
+
+    .btn-yt.active::after {
+      display: none;
+    }
+
+    /* Hero / Page Header */
+    .page-header {
+      text-align: center;
+      padding: 56px 0 44px;
+      background-color: #F1F5F9;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-actions {
+        flex-direction: row;
+      }
+    }
+
+    .btn-komoot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background-color: rgba(82, 161, 27, 0.1);
+      color: #52A11B;
+      border: 1px solid rgba(82, 161, 27, 0.35);
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-komoot:hover {
+      background-color: rgba(82, 161, 27, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .btn-yt-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background-color: #DC2626;
+      color: #FFFFFF;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 10px rgba(220, 38, 38, 0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-yt-cta:hover {
+      background-color: #B91C1C;
+      transform: translateY(-1px);
+    }
+
+    /* Routes Grid */
+    main {
+      flex: 1;
+    }
+
+    .routes-section {
+      padding: 56px 0 80px;
+    }
+
+    .routes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .routes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .routes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .route-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.25s;
+    }
+
+    .route-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .route-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .route-region {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .route-desc {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.58;
+    }
+
+    .btn-more {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 4px 0 0;
+      display: inline-block;
+      transition: color 0.2s;
+    }
+
+    .btn-more:hover {
+      color: var(--accent);
+    }
+
+    .route-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #E6F4EA;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .meta-diff {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(245, 158, 11, 0.15);
+      color: #92400E;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .route-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .route-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .link-komoot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .link-komoot:hover {
+      color: var(--accent);
+    }
+
+    .link-yt {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #DC2626;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .link-yt:hover {
+      color: #991B1B;
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-map:hover {
+      background-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Map Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 780px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .modal-close {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background-color: var(--border);
+    }
+
+    #routeMap {
+      width: 100%;
+      height: 380px;
+    }
+
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: #E2E8F0;
+      padding: 52px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 36px;
+      margin-bottom: 28px;
+    }
+
+    footer h4 {
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: #D8F3DC;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 20px;
+      font-size: 0.85rem;
+      color: #B7E4C7;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        padding-bottom: 6px;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      nav ul li {
+        width: 100%;
+      }
+
+      nav ul li a {
+        width: 100%;
+        padding: 6px 0;
+      }
+
+      nav a.active::after {
+        display: none;
+      }
+
+      .btn-yt {
+        justify-content: center;
+        padding: 10px 14px !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .badge-blog {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <div class="logo-wrap">
+        <a href="index.html" class="logo">Ride the Roam</a>
+        <span class="badge-blog">E-Bike Blog</span>
+      </div>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Εναλλαγή μενού" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+      </button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Αρχική</a></li>
+          <li><a href="gear.html">Εξοπλισμός</a></li>
+          <li><a href="routes.html" class="active">Διαδρομές</a></li>
+          <li><a href="calculator.html">Υπολογιστής</a></li>
+          <li><a href="contact.html">Επικοινωνία</a></li>
+          <li>
+            <a href="https://www.youtube.com/@ridetheroam?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-yt">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+              <span>YouTube</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Διαδρομές Περιπέτειας</h1>
+        <p>Προσεκτικά σχεδιασμένα μονοπάτια σε ποικίλα εδάφη και υψόμετρα. Βρες το επόμενο επικό σου ταξίδι μέσα από τη συλλογή μας με επιλεγμένες διαδρομές Mountain &amp; E-Bike.</p>
+        <div class="hero-actions">
+          <a href="https://www.komoot.com/de-de/user/5694630676751" target="_blank" rel="noopener noreferrer" class="btn-komoot">
+            <span>Ακολούθησέ με στο Komoot</span>
+          </a>
+          <a href="https://www.youtube.com/@ridetheroam?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-yt-cta">
+            <span>Γίνε συνδρομητής στο κανάλι για να μη χάνεις καμία νέα περιπέτεια!</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="routes-section">
+      <div class="container">
+        <div class="routes-grid">
+
+          <!-- Διαδρομή 1 -->
+          <article class="route-card">
+            <div>
+              <h2 class="route-title"><span class="route-region">Schwarzwald:</span> Ποδηλατώντας στα Βάθη του Μέλανα Δρυμού: 52,3km Κυκλική Διαδρομή με E-Bike</h2>
+              <p class="route-desc" data-short="Καλώς ήρθατε σε μια επική, κυκλική διαδρομή στην καρδιά του βόρειου Μέλανα Δρυμού (Schwarzwald)! Σε αυτό το βίντεο, ολοκληρώνουμε τη διαδρομή..." data-full="Καλώς ήρθατε σε μια επική, κυκλική διαδρομή στην καρδιά του βόρειου Μέλανα Δρυμού (Schwarzwald)! Σε αυτό το βίντεο, ολοκληρώνουμε τη διαδρομή 52,3 km μέσα από πυκνά δάση ελάτων, δασικούς δρόμους και ανηφορικά περάσματα με υποβοήθηση E-bike.">Καλώς ήρθατε σε μια επική, κυκλική διαδρομή στην καρδιά του βόρειου Μέλανα Δρυμού (Schwarzwald)! Σε αυτό το βίντεο, ολοκληρώνουμε τη διαδρομή...</p>
+              <button type="button" class="btn-more" onclick="toggleDesc(this)">Διάβασε περισσότερα...</button>
+
+              <div class="route-meta">
+                <span class="meta-badge">📍 52,3 km</span>
+                <span class="meta-badge">⛰️ ~1.200 m</span>
+                <span class="meta-diff">⚡ Μεσαία</span>
+              </div>
+            </div>
+
+            <div class="route-footer">
+              <div class="route-links">
+                <a href="https://www.komoot.com/tour/3047673820" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
+                <a href="https://www.youtube.com/watch?v=BW-Ob7D6kNg" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
+              </div>
+              <button type="button" class="btn-map" onclick="openMapModal('Schwarzwald: 52,3km Κυκλική Διαδρομή με E-Bike', 'https://www.komoot.com/tour/3047673820', [[48.718, 8.642], [48.745, 8.595], [48.782, 8.568], [48.765, 8.625], [48.718, 8.642]])">🗺️ Προβολή Χάρτη</button>
+            </div>
+          </article>
+
+          <!-- Διαδρομή 2 -->
+          <article class="route-card">
+            <div>
+              <h2 class="route-title"><span class="route-region">Schwarzwald:</span> Με το E-bike στον Μέλανα Δρυμό: Από το Simmersfeld στο Unterreichenbach</h2>
+              <p class="route-desc" data-short="Εξερευνήστε μαζί μου τη διαδρομή από το Simmersfeld προς το Unterreichenbach (Eisenriß) στον Μέλανα Δρυμό. Μια πανέμορφη διαδρομή γεμάτη φύση και..." data-full="Εξερευνήστε μαζί μου τη διαδρομή από το Simmersfeld προς το Unterreichenbach (Eisenriß) στον Μέλανα Δρυμό. Μια πανέμορφη διαδρομή γεμάτη φύση και εναλλαγές υψομέτρου ιδανική για E-bike.">Εξερευνήστε μαζί μου τη διαδρομή από το Simmersfeld προς το Unterreichenbach (Eisenriß) στον Μέλανα Δρυμό. Μια πανέμορφη διαδρομή γεμάτη φύση και...</p>
+              <button type="button" class="btn-more" onclick="toggleDesc(this)">Διάβασε περισσότερα...</button>
+
+              <div class="route-meta">
+                <span class="meta-badge">📍 68 km</span>
+                <span class="meta-badge">⛰️ 210</span>
+                <span class="meta-diff">⚡ Μεσαία</span>
+              </div>
+            </div>
+
+            <div class="route-footer">
+              <div class="route-links">
+                <a href="https://www.komoot.com/de-de/tour/3071624601" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
+                <a href="https://www.youtube.com/watch?v=c6z8NSQU7vk&amp;t=382s" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
+              </div>
+              <button type="button" class="btn-map" onclick="openMapModal('Από το Simmersfeld στο Unterreichenbach', 'https://www.komoot.com/de-de/tour/3071624601', [[48.624, 8.514], [48.668, 8.562], [48.715, 8.618], [48.742, 8.678]])">🗺️ Προβολή Χάρτη</button>
+            </div>
+          </article>
+
+          <!-- Διαδρομή 3 -->
+          <article class="route-card">
+            <div>
+              <h2 class="route-title"><span class="route-region">Schwarzwald:</span> Μεγάλος Κύκλος στον Μέλανα Δρυμό: Από το Rötenbach στο Calw</h2>
+              <p class="route-desc" data-short="Μια πλήρης κυκλική διαδρομή 50 χιλιομέτρων στην καρδιά του Βόρειου Μέλανα Δρυμού, περνώντας από το Oberreichenbach, το Schömberg, το Bad Liebenzell..." data-full="Μια πλήρης κυκλική διαδρομή 50 χιλιομέτρων στην καρδιά του Βόρειου Μέλανα Δρυμού, περνώντας από το Oberreichenbach, το Schömberg, το Bad Liebenzell και το Calw.">Μια πλήρης κυκλική διαδρομή 50 χιλιομέτρων στην καρδιά του Βόρειου Μέλανα Δρυμού, περνώντας από το Oberreichenbach, το Schömberg, το Bad Liebenzell...</p>
+              <button type="button" class="btn-more" onclick="toggleDesc(this)">Διάβασε περισσότερα...</button>
+
+              <div class="route-meta">
+                <span class="meta-badge">📍 50.0 km</span>
+                <span class="meta-badge">⛰️ 850 m</span>
+                <span class="meta-diff">⚡ Μέτρια</span>
+              </div>
+            </div>
+
+            <div class="route-footer">
+              <div class="route-links">
+                <a href="https://www.komoot.com/tour/3049926454" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
+                <a href="https://youtu.be/Se46qLY8Dh4" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
+              </div>
+              <button type="button" class="btn-map" onclick="openMapModal('Από το Rötenbach στο Calw', 'https://www.komoot.com/tour/3049926454', [[48.716, 8.738], [48.758, 8.652], [48.774, 8.732], [48.716, 8.738]])">🗺️ Προβολή Χάρτη</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Προβολής Χάρτη -->
+  <div class="modal-backdrop" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="modalRouteTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalRouteTitle">Χάρτης Διαδρομής</h3>
+        <button type="button" class="modal-close" id="closeMapModal">✕ Κλείσιμο</button>
+      </div>
+      <div id="routeMap"></div>
+      <div class="modal-foot">
+        <span>Ενδεικτική χάραξη διαδρομής στον Βόρειο Μέλανα Δρυμό.</span>
+        <a href="#" id="modalKomootLink" target="_blank" rel="noopener noreferrer" class="link-komoot">Άνοιγμα πλήρους διαδρομής στο Komoot ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>🚴 Ride the Roam</h4>
+          <p>Επικές bikepacking περιπέτειες και ταξίδια μεγάλων αποστάσεων με E-bike μέσα στα πιο άγρια τοπία της Ευρώπης. Δοκιμάζω εξοπλισμό σε πραγματικές καιρικές συνθήκες και μοιράζομαι αυθεντική εμπειρία POV από τη φύση. Γιατί κάθε χιλιόμετρο κρύβει και μια νέα ιστορία.</p>
+        </div>
+        <div>
+          <h4>Ακολούθησε την Περιπέτεια</h4>
+          <p>Γίνε μέρος της κοινότητας στο YouTube (<strong>@ridetheroam</strong>) και στο Instagram (<strong>@konstantinos.atmatzidis</strong>).</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ride the Roam. Φτιαγμένο για τους λάτρεις του ποδηλάτου.</span>
+        <div>
+          <a href="index.html">Αρχική</a> · <a href="gear.html">Εξοπλισμός</a> · <a href="routes.html">Διαδρομές</a> · <a href="calculator.html">Υπολογιστής</a> · <a href="contact.html">Επικοινωνία</a> · <a href="privacy.html">Πολιτική Απορρήτου</a> · <a href="impressum.html">Impressum</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    function toggleDesc(btn) {
+      const p = btn.previousElementSibling;
+      const expanded = p.dataset.expanded === 'true';
+      p.textContent = expanded ? p.dataset.short : p.dataset.full;
+      p.dataset.expanded = String(!expanded);
+      btn.textContent = expanded ? 'Διάβασε περισσότερα...' : 'Λιγότερα';
+    }
+
+    const mapModal = document.getElementById('mapModal');
+    const closeMapModalBtn = document.getElementById('closeMapModal');
+    const modalRouteTitle = document.getElementById('modalRouteTitle');
+    const modalKomootLink = document.getElementById('modalKomootLink');
+    let leafletMap = null;
+    let routeLayer = null;
+
+    function openMapModal(title, komootUrl, coords) {
+      modalRouteTitle.textContent = title;
+      modalKomootLink.href = komootUrl;
+      mapModal.classList.add('open');
+
+      setTimeout(() => {
+        if (!leafletMap) {
+          leafletMap = L.map('routeMap');
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+          }).addTo(leafletMap);
+        }
+        if (routeLayer) {
+          leafletMap.removeLayer(routeLayer);
+        }
+        routeLayer = L.polyline(coords, { color: '#1B4332', weight: 4 }).addTo(leafletMap);
+        leafletMap.fitBounds(routeLayer.getBounds(), { padding: [24, 24] });
+        leafletMap.invalidateSize();
+      }, 60);
+    }
+
+    function closeModal() {
+      mapModal.classList.remove('open');
+    }
+
+    closeMapModalBtn.addEventListener('click', closeModal);
+    mapModal.addEventListener('click', (e) => {
+      if (e.target === mapModal) closeModal();
+    });
+  </script>
+
+</body>
+</html>
