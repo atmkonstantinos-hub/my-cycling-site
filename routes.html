@@ -21,7 +21,7 @@
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -446,7 +446,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       overflow: hidden;
       box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
     }
@@ -483,7 +483,8 @@
 
     #routeMap {
       width: 100%;
-      height: 380px;
+      height: 540px;
+      max-height: 70vh;
     }
 
     .modal-foot {
@@ -658,7 +659,7 @@
                 <a href="https://www.komoot.com/tour/3047673820" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
                 <a href="https://www.youtube.com/watch?v=BW-Ob7D6kNg" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
               </div>
-              <button type="button" class="btn-map" onclick="openMapModal('Schwarzwald: 52,3km Κυκλική Διαδρομή με E-Bike', 'https://www.komoot.com/tour/3047673820', [[48.718, 8.642], [48.745, 8.595], [48.782, 8.568], [48.765, 8.625], [48.718, 8.642]])">🗺️ Προβολή Χάρτη</button>
+              <button type="button" class="btn-map" onclick="openMapModal('Schwarzwald: 52,3km Κυκλική Διαδρομή με E-Bike', 'https://www.komoot.com/tour/3047673820', { coords: [[48.718, 8.642], [48.745, 8.595], [48.782, 8.568], [48.765, 8.625], [48.718, 8.642]] })">🗺️ Προβολή Χάρτη</button>
             </div>
           </article>
 
@@ -681,7 +682,7 @@
                 <a href="https://www.komoot.com/de-de/tour/3071624601" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
                 <a href="https://www.youtube.com/watch?v=c6z8NSQU7vk&amp;t=382s" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
               </div>
-              <button type="button" class="btn-map" onclick="openMapModal('Από το Simmersfeld στο Unterreichenbach', 'https://www.komoot.com/de-de/tour/3071624601', [[48.624, 8.514], [48.668, 8.562], [48.715, 8.618], [48.742, 8.678]])">🗺️ Προβολή Χάρτη</button>
+              <button type="button" class="btn-map" onclick="openMapModal('Από το Simmersfeld στο Unterreichenbach', 'https://www.komoot.com/de-de/tour/3071624601', { coords: [[48.624, 8.514], [48.668, 8.562], [48.715, 8.618], [48.742, 8.678]] })">🗺️ Προβολή Χάρτη</button>
             </div>
           </article>
 
@@ -704,7 +705,7 @@
                 <a href="https://www.komoot.com/tour/3049926454" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
                 <a href="https://youtu.be/Se46qLY8Dh4" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
               </div>
-              <button type="button" class="btn-map" onclick="openMapModal('Από το Rötenbach στο Calw', 'https://www.komoot.com/tour/3049926454', [[48.716, 8.738], [48.758, 8.652], [48.774, 8.732], [48.716, 8.738]])">🗺️ Προβολή Χάρτη</button>
+              <button type="button" class="btn-map" onclick="openMapModal('Από το Rötenbach στο Calw', 'https://www.komoot.com/tour/3049926454', { coords: [[48.716, 8.738], [48.758, 8.652], [48.774, 8.732], [48.716, 8.738]] })">🗺️ Προβολή Χάρτη</button>
             </div>
           </article>
 
@@ -728,7 +729,7 @@
                 <a href="https://www.komoot.com/de-de/tour/3079880890" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
                 <a href="https://youtu.be/nXH9mIGW-54" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
               </div>
-              <button type="button" class="btn-map" onclick="openMapModal('Από τη Βασιλεία στο Κολμάρ (Μέρος 1) - Neuf-Brisach', 'https://www.komoot.com/de-de/tour/3079880890', [[47.5596, 7.5886], [47.7508, 7.3358], [48.0175, 7.5278], [48.0794, 7.3585]])">🗺️ Προβολή Χάρτη</button>
+              <button type="button" class="btn-map" onclick="openMapModal('Από τη Βασιλεία στο Κολμάρ (Μέρος 1) - Neuf-Brisach', 'https://www.komoot.com/de-de/tour/3079880890', { embedUrl: 'https://www.komoot.com/tour/3079880890/embed?share_token=aDwI7Pr0Z54ex7RfKA8dL7udh1QUDbmFHXArHtQ8qjrIz4gNUl&hl=de&layout=map&line=4f6814' })">🗺️ Προβολή Χάρτη</button>
             </div>
           </article>
 
@@ -749,10 +750,10 @@
 
             <div class="route-footer">
               <div class="route-links">
-                <a href="https://www.komoot.com/de-de/user/5694630676751" target="_blank" rel="noopener noreferrer" class="link-komoot">Komoot: Colmar nach Karlsruhe ↗</a>
+                <a href="https://www.komoot.com/de-de/tour/3084106063" target="_blank" rel="noopener noreferrer" class="link-komoot">Προβολή στο Komoot ↗</a>
                 <a href="https://youtu.be/XhAZG0yxqRc" target="_blank" rel="noopener noreferrer" class="link-yt">▶ Δες το βίντεο</a>
               </div>
-              <button type="button" class="btn-map" onclick="openMapModal('Από το Κολμάρ στο Ράστατ (Μέρος 2) - Colmar nach Karlsruhe', 'https://www.komoot.com/de-de/user/5694630676751', [[48.074314, 7.359959], [48.3500, 7.8000], [48.8580, 8.2030], [49.0069, 8.4037]])">🗺️ Προβολή Χάρτη</button>
+              <button type="button" class="btn-map" onclick="openMapModal('Από το Κολμάρ στο Ράστατ (Μέρος 2) - Colmar nach Karlsruhe', 'https://www.komoot.com/de-de/tour/3084106063', { embedUrl: 'https://www.komoot.com/tour/3084106063/embed?share_token=a29jKTQGmhSmRbma6unK4Qvkvlah931iUMgTs0IuOOn4URWFCQ&hl=de&layout=map&line=4f6814' })">🗺️ Προβολή Χάρτη</button>
             </div>
           </article>
 
@@ -770,7 +771,7 @@
       </div>
       <div id="routeMap"></div>
       <div class="modal-foot">
-        <span>Ενδεικτική χάραξη διαδρομής (αν δεν έχουν οριστεί ακριβή σημεία GPX).</span>
+        <span id="modalMapNote">Ενδεικτική χάραξη διαδρομής (αν δεν έχουν οριστεί ακριβή σημεία GPX).</span>
         <a href="#" id="modalKomootLink" target="_blank" rel="noopener noreferrer" class="link-komoot">Άνοιγμα πλήρους διαδρομής στο Komoot ↗</a>
       </div>
     </div>
@@ -826,14 +827,43 @@
     const closeMapModalBtn = document.getElementById('closeMapModal');
     const modalRouteTitle = document.getElementById('modalRouteTitle');
     const modalKomootLink = document.getElementById('modalKomootLink');
+    const modalMapNote = document.getElementById('modalMapNote');
+    const routeMapEl = document.getElementById('routeMap');
     let leafletMap = null;
     let routeLayer = null;
 
-    function openMapModal(title, komootUrl, coords) {
+    function destroyLeafletMap() {
+      if (leafletMap) {
+        leafletMap.remove();
+        leafletMap = null;
+        routeLayer = null;
+      }
+      routeMapEl.innerHTML = '';
+    }
+
+    function openMapModal(title, komootUrl, options = {}) {
       modalRouteTitle.textContent = title;
       modalKomootLink.href = komootUrl;
       mapModal.classList.add('open');
 
+      if (options.embedUrl) {
+        destroyLeafletMap();
+        modalMapNote.textContent = 'Επίσημος ενσωματωμένος χάρτης διαδρομής από το Komoot.';
+        routeMapEl.innerHTML = `
+          <iframe
+            src="${options.embedUrl}"
+            width="100%"
+            height="100%"
+            style="border:0; display:block;"
+            scrolling="no"
+            allow="fullscreen"
+            allowfullscreen>
+          </iframe>
+        `;
+        return;
+      }
+
+      modalMapNote.textContent = 'Ενδεικτική χάραξη διαδρομής (αν δεν έχουν οριστεί ακριβή σημεία GPX).';
       setTimeout(() => {
         if (!leafletMap) {
           leafletMap = L.map('routeMap');
@@ -844,7 +874,7 @@
         if (routeLayer) {
           leafletMap.removeLayer(routeLayer);
         }
-        routeLayer = L.polyline(coords, { color: '#1B4332', weight: 4 }).addTo(leafletMap);
+        routeLayer = L.polyline(options.coords || [], { color: '#1B4332', weight: 4 }).addTo(leafletMap);
         leafletMap.fitBounds(routeLayer.getBounds(), { padding: [24, 24] });
         leafletMap.invalidateSize();
       }, 60);
@@ -852,6 +882,7 @@
 
     function closeModal() {
       mapModal.classList.remove('open');
+      destroyLeafletMap();
     }
 
     closeMapModalBtn.addEventListener('click', closeModal);
