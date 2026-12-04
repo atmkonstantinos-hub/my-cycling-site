@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Υπολογιστής Αυτονομίας E-Bike – Ride the Roam</title>
+  <meta name="description" content="Υπολογιστής εμβέλειας E-Bike με βάση τη χωρητικότητα μπαταρίας, το επίπεδο υποβοήθησης, το βάρος και τα υψομετρικά της διαδρομής." />
+  <style>
+    :root {
+      --primary: #1B4332;
+      --primary-light: #2D6A4F;
+      --accent: #E05A2B;
+      --accent-hover: #C4491E;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .badge-blog {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: #E6F4EA;
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+    }
+
+    .btn-yt {
+      background-color: #FEE2E2;
+      color: #DC2626;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .btn-yt:hover {
+      background-color: #DC2626;
+      color: #FFFFFF;
+    }
+
+    /* Page Hero */
+    .calc-hero {
+      padding: 52px 0 36px;
+      background: linear-gradient(180deg, rgba(27, 67, 50, 0.08) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background-color: #E6F4EA;
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .calc-hero h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .calc-hero p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* Main Layout */
+    .calc-main {
+      padding: 48px 0 72px;
+    }
+
+    .calc-stack {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .box-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: #E6F4EA;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .box-card h2 {
+      font-size: 1.25rem;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      font-size: 0.96rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
+      background-color: #FFFFFF;
+    }
+
+    .params-box {
+      background-color: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .params-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: #FFFFFF;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .mode-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .mode-btn span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mode-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .mode-btn.active span {
+      color: #D8F3DC;
+    }
+
+    .btn-calc {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: none;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-calc:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Result Box */
+    .result-box {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 14px;
+      background-color: #EDF7F2;
+      border: 1px solid #B7E4C7;
+      display: none;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    .result-main {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .result-details {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .result-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px solid rgba(27, 67, 50, 0.15);
+    }
+
+    /* Ko-Fi Banner */
+    .kofi-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .kofi-banner h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .kofi-banner p {
+      color: #E2E8F0;
+      font-size: 0.94rem;
+      max-width: 420px;
+    }
+
+    .btn-kofi {
+      background-color: #FFFFFF;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 13px 20px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-kofi:hover {
+      background-color: #F1F5F9;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: #E2E8F0;
+      padding: 48px 0 28px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: #B7E4C7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">
+        <span>RideThe<span>Roam</span></span>
+        <span class="badge-blog">E-Bike Blog</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Αρχική</a></li>
+          <li><a href="gear.html">Εξοπλισμός</a></li>
+          <li><a href="index.html#routes">Διαδρομές</a></li>
+          <li><a href="calculator.html" class="active">Υπολογιστής</a></li>
+          <li><a href="https://www.youtube.com/@ridetheroam?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-yt">YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="calc-hero">
+    <div class="container">
+      <span class="pill">Ολοκληρωμένο Εργαλείο Υπολογισμού</span>
+      <h1>Υπολογιστής Εμβέλειας E-Bike</h1>
+      <p>Υπολόγισε την εκτιμώμενη αυτονομία σου λαμβάνοντας υπόψη τη μπαταρία, το βάρος, τα υψομετρικά και το επίπεδο υποβοήθησης.</p>
+    </div>
+  </section>
+
+  <main class="calc-main">
+    <div class="container">
+      <div class="calc-stack">
+
+        <div class="box-card">
+          <div class="card-title-row">
+            <div class="icon-badge">⚡</div>
+            <h2>Υπολογισμός Εμβέλειας</h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="battery">Μπαταρία (Wh)</label>
+              <input id="battery" type="number" placeholder="π.χ. 630" min="100" max="2500" />
+            </div>
+
+            <div class="field">
+              <label for="distance">Απόσταση Διαδρομής (km)</label>
+              <input id="distance" type="number" placeholder="π.χ. 52" min="1" max="500" />
+            </div>
+          </div>
+
+          <div class="params-box">
+            <span class="params-label">Παράμετροι Διαδρομής &amp; Εξοπλισμού</span>
+
+            <div class="field" style="margin-bottom: 12px;">
+              <label>Επίπεδο Βοήθειας (Mode)</label>
+            </div>
+
+            <div class="mode-grid">
+              <button type="button" class="mode-btn" data-wh="7.5">
+                <strong>Eco</strong>
+                <span>Οικονομικό (7.5 Wh/km)</span>
+              </button>
+              <button type="button" class="mode-btn active" data-wh="12">
+                <strong>Tour</strong>
+                <span>Μικτό (12 Wh/km)</span>
+              </button>
+              <button type="button" class="mode-btn" data-wh="19">
+                <strong>Turbo</strong>
+                <span>Μέγιστο (19 Wh/km)</span>
+              </button>
+            </div>
+
+            <div class="grid-2">
+              <div class="field" style="margin-bottom: 0;">
+                <label for="weight">Συνολικό Βάρος (kg)</label>
+                <input id="weight" type="number" value="100" min="40" max="250" />
+              </div>
+
+              <div class="field" style="margin-bottom: 0;">
+                <label for="elevation">Υψομετρικά (m)</label>
+                <input id="elevation" type="number" value="0" min="0" max="10000" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="calculateBtn" class="btn-calc">⚡ Υπολογισμός Εμβέλειας</button>
+
+          <div id="resultBox" class="result-box">
+            <div id="resultMain" class="result-main"></div>
+            <div id="resultDetails" class="result-details"></div>
+            <div id="resultStatus" class="result-status"></div>
+          </div>
+        </div>
+
+        <div class="kofi-banner">
+          <div>
+            <h3>Σας άρεσε το εργαλείο;</h3>
+            <p>Όλες οι λειτουργίες είναι εντελώς δωρεάν για την κοινότητα. Αν θέλετε να υποστηρίξετε τη συντήρηση και την εξέλιξη της σελίδας, μπορείτε να κεράσετε έναν καφέ!</p>
+          </div>
+          <a href="https://ko-fi.com/atmatzidis" target="_blank" rel="noopener noreferrer" class="btn-kofi">
+            <span>♥ Buy me a coffee on Ko-Fi</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-bottom">
+      <span>© 2026 Ride the Roam. Φτιαγμένο για τους λάτρεις του ποδηλάτου.</span>
+      <span><a href="index.html">← Επιστροφή στην Αρχική</a></span>
+    </div>
+  </footer>
+
+  <script>
+    let baseWhPerKm = 12;
+
+    const modeButtons = document.querySelectorAll('.mode-btn');
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        baseWhPerKm = parseFloat(btn.getAttribute('data-wh'));
+      });
+    });
+
+    document.getElementById('calculateBtn').addEventListener('click', () => {
+      const battery = parseFloat(document.getElementById('battery').value);
+      const distance = parseFloat(document.getElementById('distance').value);
+      const weight = parseFloat(document.getElementById('weight').value) || 100;
+      const elevation = parseFloat(document.getElementById('elevation').value) || 0;
+
+      const resultBox = document.getElementById('resultBox');
+      const resultMain = document.getElementById('resultMain');
+      const resultDetails = document.getElementById('resultDetails');
+      const resultStatus = document.getElementById('resultStatus');
+
+      if (!battery || battery <= 0) {
+        resultBox.classList.add('visible');
+        resultMain.textContent = 'Συμπλήρωσε τη χωρητικότητα της μπαταρίας (Wh)';
+        resultDetails.textContent = 'Για παράδειγμα 630 Wh ή 750 Wh.';
+        resultStatus.textContent = '';
+        return;
+      }
+
+      // Weight factor around 100 kg reference
+      const weightFactor = 1 + ((weight - 100) * 0.0035);
+      const adjustedWhPerKm = Math.max(4, baseWhPerKm * weightFactor);
+
+      // Elevation energy penalty (~0.075 Wh per meter climbed)
+      const elevationWh = elevation * 0.075;
+
+      // Estimate max range assuming elevation scales proportionally if distance is given
+      let estimatedRangeKm;
+      if (distance && distance > 0 && elevation > 0) {
+        const elevationPerKm = elevation / distance;
+        const totalWhPerKmWithClimb = adjustedWhPerKm + (elevationPerKm * 0.075);
+        estimatedRangeKm = battery / totalWhPerKmWithClimb;
+      } else {
+        estimatedRangeKm = (battery - elevationWh) / adjustedWhPerKm;
+      }
+
+      estimatedRangeKm = Math.max(0, estimatedRangeKm);
+
+      let detailsText = `Εκτιμώμενη κατανάλωση: ~${adjustedWhPerKm.toFixed(1)} Wh/km`;
+      if (elevation > 0) {
+        detailsText += ` + ~${Math.round(elevationWh)} Wh από υψομετρικά (${elevation} m)`;
+      }
+
+      let statusText = '';
+      if (distance && distance > 0) {
+        const neededWh = (distance * adjustedWhPerKm) + elevationWh;
+        const batteryPercentNeeded = Math.round((neededWh / battery) * 100);
+        detailsText += ` | Απαιτούμενη ενέργεια διαδρομής: ~${Math.round(neededWh)} Wh (${batteryPercentNeeded}% μπαταρίας).`;
+
+        if (estimatedRangeKm >= distance * 1.15) {
+          statusText = '✅ Η μπαταρία σου επαρκεί άνετα για τη διαδρομή με περιθώριο ασφαλείας.';
+        } else if (estimatedRangeKm >= distance) {
+          statusText = '⚠️ Βγάζεις τη διαδρομή οριακά — προτίμησε χαμηλότερη υποβοήθηση ή έλεγξε σημεία φόρτισης.';
+        } else {
+          statusText = '🔋 Η μπαταρία ενδέχεται να μην αρκεί για όλη τη διαδρομή χωρίς φόρτιση ή πιο οικονομικό mode.';
+        }
+      }
+
+      resultBox.classList.add('visible');
+      resultMain.textContent = `Εκτιμώμενη Αυτονομία: ~${estimatedRangeKm.toFixed(1)} km`;
+      resultDetails.textContent = detailsText;
+      resultStatus.textContent = statusText;
+    });
+  </script>
+
+</body>
+</html>
