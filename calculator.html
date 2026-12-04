@@ -323,8 +323,8 @@
     /* Result Box */
     .result-box {
       margin-top: 22px;
-      padding: 20px;
-      border-radius: 14px;
+      padding: 20px 22px;
+      border-radius: 16px;
       background-color: #EDF7F2;
       border: 1px solid #B7E4C7;
       display: none;
@@ -334,24 +334,57 @@
       display: block;
     }
 
-    .result-main {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 8px;
+    .result-box.warning {
+      background-color: #FFFBEB;
+      border-color: #FDE68A;
     }
 
-    .result-details {
-      font-size: 0.92rem;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .result-status {
-      font-size: 0.9rem;
+    .result-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 1rem;
       font-weight: 700;
-      padding-top: 8px;
-      border-top: 1px solid rgba(27, 67, 50, 0.15);
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .result-icon {
+      font-size: 1.25rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .result-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 2px;
+    }
+
+    .result-list li {
+      font-size: 0.93rem;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .result-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .result-box.warning .result-list li::before {
+      color: #D97706;
+    }
+
+    .result-list strong {
+      font-weight: 800;
+      color: var(--text);
     }
 
     /* Ko-Fi Banner */
@@ -504,9 +537,11 @@
           <button type="button" id="calculateBtn" class="btn-calc">⚡ Υπολογισμός Εμβέλειας</button>
 
           <div id="resultBox" class="result-box">
-            <div id="resultMain" class="result-main"></div>
-            <div id="resultDetails" class="result-details"></div>
-            <div id="resultStatus" class="result-status"></div>
+            <div class="result-header">
+              <span id="resultIcon" class="result-icon"></span>
+              <div id="resultHeadline"></div>
+            </div>
+            <ul id="resultList" class="result-list"></ul>
           </div>
         </div>
 
@@ -543,6 +578,10 @@
       });
     });
 
+    function formatGreekNumber(num) {
+      return Math.round(num).toLocaleString('el-GR');
+    }
+
     document.getElementById('calculateBtn').addEventListener('click', () => {
       const battery = parseFloat(document.getElementById('battery').value);
       const distance = parseFloat(document.getElementById('distance').value);
@@ -550,61 +589,83 @@
       const elevation = parseFloat(document.getElementById('elevation').value) || 0;
 
       const resultBox = document.getElementById('resultBox');
-      const resultMain = document.getElementById('resultMain');
-      const resultDetails = document.getElementById('resultDetails');
-      const resultStatus = document.getElementById('resultStatus');
+      const resultIcon = document.getElementById('resultIcon');
+      const resultHeadline = document.getElementById('resultHeadline');
+      const resultList = document.getElementById('resultList');
+
+      resultList.innerHTML = '';
 
       if (!battery || battery <= 0) {
-        resultBox.classList.add('visible');
-        resultMain.textContent = 'Συμπλήρωσε τη χωρητικότητα της μπαταρίας (Wh)';
-        resultDetails.textContent = 'Για παράδειγμα 630 Wh ή 750 Wh.';
-        resultStatus.textContent = '';
+        resultBox.classList.add('visible', 'warning');
+        resultIcon.textContent = '⚠️';
+        resultHeadline.textContent = 'Συμπλήρωσε τη χωρητικότητα της μπαταρίας (Wh) για να γίνει ο υπολογισμός.';
         return;
       }
 
-      // Weight factor around 100 kg reference
-      const weightFactor = 1 + ((weight - 100) * 0.0035);
-      const adjustedWhPerKm = Math.max(4, baseWhPerKm * weightFactor);
+      // Weight adjustment around 100 kg baseline
+      const weightFactor = 1 + ((weight - 100) * 0.004);
+      const flatWhPerKm = Math.max(4, baseWhPerKm * weightFactor);
 
-      // Elevation energy penalty (~0.075 Wh per meter climbed)
-      const elevationWh = elevation * 0.075;
+      // Elevation energy cost (~0.36 Wh per meter of elevation gain adjusted for weight)
+      const elevationWh = elevation * 0.36 * weightFactor;
 
-      // Estimate max range assuming elevation scales proportionally if distance is given
-      let estimatedRangeKm;
-      if (distance && distance > 0 && elevation > 0) {
-        const elevationPerKm = elevation / distance;
-        const totalWhPerKmWithClimb = adjustedWhPerKm + (elevationPerKm * 0.075);
-        estimatedRangeKm = battery / totalWhPerKmWithClimb;
-      } else {
-        estimatedRangeKm = (battery - elevationWh) / adjustedWhPerKm;
-      }
+      let avgWhPerKm;
+      let singleChargeRangeKm;
+      let totalNeededWh;
 
-      estimatedRangeKm = Math.max(0, estimatedRangeKm);
-
-      let detailsText = `Εκτιμώμενη κατανάλωση: ~${adjustedWhPerKm.toFixed(1)} Wh/km`;
-      if (elevation > 0) {
-        detailsText += ` + ~${Math.round(elevationWh)} Wh από υψομετρικά (${elevation} m)`;
-      }
-
-      let statusText = '';
       if (distance && distance > 0) {
-        const neededWh = (distance * adjustedWhPerKm) + elevationWh;
-        const batteryPercentNeeded = Math.round((neededWh / battery) * 100);
-        detailsText += ` | Απαιτούμενη ενέργεια διαδρομής: ~${Math.round(neededWh)} Wh (${batteryPercentNeeded}% μπαταρίας).`;
+        totalNeededWh = (distance * flatWhPerKm) + elevationWh;
+        avgWhPerKm = totalNeededWh / distance;
+        singleChargeRangeKm = Math.round(battery / avgWhPerKm);
+      } else {
+        const effectiveBattery = Math.max(0, battery - elevationWh);
+        singleChargeRangeKm = Math.round(effectiveBattery / flatWhPerKm);
+        avgWhPerKm = flatWhPerKm;
+        totalNeededWh = battery;
+      }
 
-        if (estimatedRangeKm >= distance * 1.15) {
-          statusText = '✅ Η μπαταρία σου επαρκεί άνετα για τη διαδρομή με περιθώριο ασφαλείας.';
-        } else if (estimatedRangeKm >= distance) {
-          statusText = '⚠️ Βγάζεις τη διαδρομή οριακά — προτίμησε χαμηλότερη υποβοήθηση ή έλεγξε σημεία φόρτισης.';
+      const items = [];
+
+      if (distance && distance > 0) {
+        const batteryPercent = Math.round((totalNeededWh / battery) * 100);
+        const extraWhNeeded = Math.max(0, totalNeededWh - battery);
+        const chargingStops = extraWhNeeded > 0 ? Math.ceil(extraWhNeeded / battery) : 0;
+        // 4A charger at 36V nominal (~160W effective charging rate)
+        const chargingHours = extraWhNeeded / 160;
+
+        items.push(`Εκτιμώμενη εμβέλεια (1 φόρτιση): <strong>${singleChargeRangeKm} km</strong>`);
+        items.push(`Μέση κατανάλωση διαδρομής: <strong>${avgWhPerKm.toFixed(1)} Wh/km</strong>`);
+        items.push(`Απαιτούμενη ενέργεια διαδρομής: <strong>~${formatGreekNumber(totalNeededWh)} Wh</strong>`);
+
+        if (chargingStops > 0) {
+          resultBox.classList.add('visible', 'warning');
+          resultIcon.textContent = '⚠️';
+          resultHeadline.textContent = `Για τη διαδρομή των ${distance} km θα χρειαστούν επιπλέον φορτίσεις.`;
+          items.push(`Απαιτούμενες στάσεις φόρτισης: <strong>${chargingStops} στάση/εις (${batteryPercent}%)</strong>`);
+          items.push(`Εκτιμώμενος χρόνος φόρτισης: <strong>~${chargingHours.toFixed(1)} ώρες (με φορτιστή 4A)</strong>`);
         } else {
-          statusText = '🔋 Η μπαταρία ενδέχεται να μην αρκεί για όλη τη διαδρομή χωρίς φόρτιση ή πιο οικονομικό mode.';
+          resultBox.classList.remove('warning');
+          resultBox.classList.add('visible');
+          resultIcon.textContent = '✅';
+          resultHeadline.textContent = `Η μπαταρία σου επαρκεί για τη διαδρομή των ${distance} km χωρίς ενδιάμεση φόρτιση.`;
+          items.push(`Κατανάλωση μπαταρίας διαδρομής: <strong>${batteryPercent}%</strong> (υπόλοιπο ~${Math.max(0, 100 - batteryPercent)}%)`);
+        }
+      } else {
+        resultBox.classList.remove('warning');
+        resultBox.classList.add('visible');
+        resultIcon.textContent = '🔋';
+        resultHeadline.textContent = `Εκτιμώμενη εμβέλεια με 1 πλήρη φόρτιση: ${singleChargeRangeKm} km`;
+        items.push(`Μέση κατανάλωση: <strong>${avgWhPerKm.toFixed(1)} Wh/km</strong>`);
+        if (elevation > 0) {
+          items.push(`Ενέργεια υψομετρικών (${formatGreekNumber(elevation)} m): <strong>~${formatGreekNumber(elevationWh)} Wh</strong>`);
         }
       }
 
-      resultBox.classList.add('visible');
-      resultMain.textContent = `Εκτιμώμενη Αυτονομία: ~${estimatedRangeKm.toFixed(1)} km`;
-      resultDetails.textContent = detailsText;
-      resultStatus.textContent = statusText;
+      items.forEach(html => {
+        const li = document.createElement('li');
+        li.innerHTML = html;
+        resultList.appendChild(li);
+      });
     });
   </script>
 
