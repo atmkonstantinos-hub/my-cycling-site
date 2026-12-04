@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Στοιχεία Νόμιμης Εκπροσώπησης (Impressum) | Ride the Roam</title>
+  <meta name="description" content="Νομική ειδοποίηση και στοιχεία εκπροσώπησης (Impressum) για το ιστολόγιο Ride the Roam." />
+  <style>
+    :root {
+      --primary: #1B4332;
+      --primary-light: #2D6A4F;
+      --accent: #E05A2B;
+      --accent-hover: #C4491E;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .badge-blog {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: #E6F4EA;
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-yt {
+      background-color: #FEE2E2;
+      color: #DC2626;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .btn-yt:hover {
+      background-color: #DC2626;
+      color: #FFFFFF;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 44px 0 76px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .impressum-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .impressum-card {
+        padding: 48px 52px;
+      }
+    }
+
+    .impressum-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 30px;
+    }
+
+    .impressum-header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .address-box {
+      background-color: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 30px;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .address-box .name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .contact-section {
+      margin-bottom: 30px;
+    }
+
+    .contact-section h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .contact-row {
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .contact-label {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .email-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: rgba(27, 67, 50, 0.35);
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+
+    .email-link:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .source-box {
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .source-box a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .source-box a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: #E2E8F0;
+      padding: 48px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    footer h4 {
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: #D8F3DC;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 20px;
+      font-size: 0.85rem;
+      color: #B7E4C7;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom a:hover {
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">
+        <span>RideThe<span>Roam</span></span>
+        <span class="badge-blog">E-Bike Blog</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Αρχική</a></li>
+          <li><a href="gear.html">Εξοπλισμός</a></li>
+          <li><a href="index.html#routes">Διαδρομές</a></li>
+          <li><a href="calculator.html">Υπολογιστής</a></li>
+          <li><a href="contact.html">Επικοινωνία</a></li>
+          <li><a href="https://www.youtube.com/@ridetheroam?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-yt">YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <a href="index.html" class="back-link">← Επιστροφή στην Αρχική</a>
+
+      <article class="impressum-card">
+        <div class="impressum-header">
+          <h1>Στοιχεία Νόμιμης Εκπροσώπησης (Impressum)</h1>
+        </div>
+
+        <section class="address-box">
+          <p class="name">Konstantinos Atmatzidis</p>
+          <p>Wildbader Strasse 14</p>
+          <p>75385 Bad Teinach - Zavelstein</p>
+          <p>Γερμανία</p>
+        </section>
+
+        <section class="contact-section">
+          <h2>Επικοινωνία</h2>
+          <p class="contact-row">
+            <span class="contact-label">Τηλέφωνο:</span> +4915254736680
+          </p>
+          <p class="contact-row">
+            <span class="contact-label">E-Mail:</span>
+            <a href="mailto:konstantinos.atmatzidis81@gmail.com" class="email-link">konstantinos.atmatzidis81@gmail.com</a>
+          </p>
+        </section>
+
+        <div class="source-box">
+          <span class="contact-label">Πηγή νομικού πλαισίου:</span>
+          <a href="https://www.e-recht24.de/" target="_blank" rel="noopener noreferrer">https://www.e-recht24.de</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>🚴 Ride the Roam</h4>
+          <p>Επικές bikepacking περιπέτειες και ταξίδια μεγάλων αποστάσεων με E-bike μέσα στα πιο άγρια τοπία της Ευρώπης. Δοκιμάζω εξοπλισμό σε πραγματικές καιρικές συνθήκες και μοιράζομαι αυθεντική εμπειρία POV από τη φύση.</p>
+        </div>
+        <div>
+          <h4>Ακολούθησε την Περιπέτεια</h4>
+          <p>Γίνε μέρος της κοινότητας στο YouTube (<strong>@ridetheroam</strong>) και στο Instagram (<strong>@konstantinos.atmatzidis</strong>).</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ride the Roam. Φτιαγμένο για τους λάτρεις του ποδηλάτου.</span>
+        <div>
+          <a href="index.html">Αρχική</a> · <a href="gear.html">Εξοπλισμός</a> · <a href="calculator.html">Υπολογιστής</a> · <a href="contact.html">Επικοινωνία</a> · <a href="privacy.html">Πολιτική Απορρήτου</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
